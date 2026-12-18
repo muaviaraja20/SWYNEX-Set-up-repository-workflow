@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid input accepted,24 records accepted,PASS,evidence/T01-normal.txt
+T02,Missing or empty input,Missing status detected,Missing value in status detected,PASS,evidence/T02-missing.txt
+T03,Constraint violation,Negative duration rejected,Negative duration detected,PASS,evidence/T03-constraint.txt

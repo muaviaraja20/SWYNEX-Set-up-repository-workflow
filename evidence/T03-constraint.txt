@@ -1,0 +1,6 @@
+Checking file: tests/constraint-violation.csv
+Total records: 1
+
+VALIDATION FAILED
+ERROR: Row 2: Negative duration
+exit_code=1
