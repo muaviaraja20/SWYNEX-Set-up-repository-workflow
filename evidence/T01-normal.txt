@@ -1,0 +1,4 @@
+Checking file: working/practice-data-working.csv
+Total records: 24
+
+VALIDATION PASSED

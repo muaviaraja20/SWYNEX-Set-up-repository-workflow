@@ -1,0 +1,6 @@
+Checking file: tests/missing-input.csv
+Total records: 1
+
+VALIDATION FAILED
+ERROR: Row 2: Missing value in status
+exit_code=1

@@ -1,0 +1,54 @@
+name: CSV Data Validation
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test normal input
+        run: python3 validate.py working/practice-data-working.csv
+
+      - name: Test missing input detection
+        run: |
+          set +e
+          output=$(python3 validate.py tests/missing-input.csv 2>&1)
+          result=$?
+          set -e
+          echo "$output"
+          if [ "$result" -eq 1 ] && echo "$output" | grep -q "Missing value in status"; then
+            echo "PASS: Missing input correctly detected"
+          else
+            echo "FAIL: Missing input test did not behave as expected"
+            exit 1
+          fi
+
+      - name: Test negative duration detection
+        run: |
+          set +e
+          output=$(python3 validate.py tests/constraint-violation.csv 2>&1)
+          result=$?
+          set -e
+          echo "$output"
+          if [ "$result" -eq 1 ] && echo "$output" | grep -q "Negative duration"; then
+            echo "PASS: Negative duration correctly detected"
+          else
+            echo "FAIL: Negative duration test did not behave as expected"
+            exit 1
+          fi
